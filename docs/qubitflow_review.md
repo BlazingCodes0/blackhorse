@@ -1,6 +1,6 @@
 # qubitFlowBeta — blunt technical review
 
-Reviewed: `<SignalBot project>` (CryptoBoqor). Author: you.
+Reviewed: `<SignalBot project>`. Author: you.
 Purpose of this review: judge how professional it is, where it's genuinely shit,
 and exactly what the BlackHorse trading bot can reuse instead of rebuilding.
 

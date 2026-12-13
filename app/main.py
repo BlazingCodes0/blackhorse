@@ -30,10 +30,6 @@ settings = _settings_mod
 
 LOG = BH / "logs" / "threats.jsonl"
 
-# CryptoBoqor site (the trading platform) — local dev launcher.
-CRYPTOBOQOR_DIR = Path.home() / "cryptoboqor"
-CRYPTOBOQOR_PORT = 3000
-
 _APP_LOCK_FD = None
 
 
@@ -541,27 +537,6 @@ class BlackHorse(AgentsMixin, QMainWindow):
         sc.addWidget(self.dash_status)
         v.addWidget(status_card)
 
-        cb_card, cb = card("CRYPTOBOQOR SITE")
-        self.cb_status = QLabel("not running")
-        self.cb_status.setFont(QFont("Monospace", 9))
-        self.cb_status.setWordWrap(True)
-        cb.addWidget(self.cb_status)
-        self.cb_launch_btn = QPushButton("Launch CryptoBoqor")
-        self.cb_launch_btn.setMinimumHeight(30)
-        self.cb_launch_btn.clicked.connect(self.cb_launch)
-        btn_cb_open = QPushButton("Open")
-        btn_cb_open.setMinimumHeight(30)
-        btn_cb_open.clicked.connect(self.cb_open)
-        btn_cb_stop = QPushButton("Stop")
-        btn_cb_stop.setMinimumHeight(30)
-        btn_cb_stop.setStyleSheet("background:#7f1d1d;color:white;")
-        btn_cb_stop.clicked.connect(self.cb_stop)
-        cb_row = QHBoxLayout()
-        cb_row.addWidget(self.cb_launch_btn); cb_row.addWidget(btn_cb_open)
-        cb_row.addWidget(btn_cb_stop); cb_row.addStretch(1)
-        cb.addLayout(cb_row)
-        v.addWidget(cb_card)
-
         v.addStretch(1)
         self.pages[0] = w; w.hide(); return w
 
@@ -647,10 +622,6 @@ class BlackHorse(AgentsMixin, QMainWindow):
             self.dash_trade.setText("\n".join(lines))
         except Exception as e:
             self.dash_trade.setText(f"unavailable: {e}")
-        try:
-            self.refresh_cb_status()
-        except Exception:
-            pass
 
     def restart_app(self):
         """Re-exec the dashboard in place, keeping the same process/args."""
@@ -1459,57 +1430,6 @@ class BlackHorse(AgentsMixin, QMainWindow):
                              f"ok={ex.get('ok')} id={ex.get('id')} blocked={ex.get('blocked')}")
         lines.append("  (UNVALIDATED — hypothesis only; Heart-gated)")
         return lines
-
-    # ================= CryptoBoqor site launcher (on Dashboard) =================
-    def _cb_running(self):
-        proc = getattr(self, "_cb_proc", None)
-        if proc is not None and proc.poll() is None:
-            return True
-        import socket
-        try:
-            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-                s.settimeout(0.2)
-                return s.connect_ex(("127.0.0.1", CRYPTOBOQOR_PORT)) == 0
-        except Exception:
-            return False
-
-    def cb_launch(self):
-        if self._cb_running():
-            self.cb_status.setText(f"already running \u00b7 http://localhost:{CRYPTOBOQOR_PORT}")
-            self.cb_open(); return
-        if not (CRYPTOBOQOR_DIR / "server.js").exists():
-            self.cb_status.setText(f"server.js not found in {CRYPTOBOQOR_DIR}")
-            return
-        env = dict(os.environ); env.setdefault("PORT", str(CRYPTOBOQOR_PORT))
-        try:
-            self._cb_proc = subprocess.Popen(
-                ["node", "--max-old-space-size=384", "server.js"],
-                cwd=str(CRYPTOBOQOR_DIR), env=env,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except Exception as e:
-            self.cb_status.setText(f"launch failed: {e}"); return
-        self.cb_status.setText(f"starting (pid {self._cb_proc.pid})\u2026")
-        QTimer.singleShot(2500, self.cb_open)
-        QTimer.singleShot(4000, self.refresh_cb_status)
-
-    def cb_open(self):
-        QDesktopServices.openUrl(QUrl(f"http://localhost:{CRYPTOBOQOR_PORT}"))
-
-    def cb_stop(self):
-        proc = getattr(self, "_cb_proc", None)
-        if proc is not None and proc.poll() is None:
-            proc.terminate()
-        self._cb_proc = None
-        self.cb_status.setText("stopped")
-
-    def refresh_cb_status(self):
-        if not hasattr(self, "cb_status"):
-            return
-        if self._cb_running():
-            self.cb_status.setText(
-                f"RUNNING \u00b7 http://localhost:{CRYPTOBOQOR_PORT}   ({CRYPTOBOQOR_DIR})")
-        else:
-            self.cb_status.setText("not running")
 
     def _show_profile(self):
         try:

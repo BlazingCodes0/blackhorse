@@ -3,7 +3,7 @@
 Goal: get a real URL/address for every method, then paste them into
 `config/support.json`. Empty entries are hidden, so do them in any order.
 
-App: **BlackHorse** · Company/brand: **CryptoBoqor** (`cryptoboqor.com`)
+App: **BlackHorse** · Company/brand: **BlackHorse** (`blackhorse.com`)
 GitHub: `<your-username>` (TBD — the account that will own the sponsors page)
 
 How modern apps do it (Blender's model): the app only holds **links + addresses**
@@ -31,30 +31,30 @@ card data ever touches this machine. That is why this is safe to ship.
 ## 2. Ko-fi  → `links[1].url`
 
 1. Go to `https://ko-fi.com` → **Sign up** (Google/email).
-2. Pick username `cryptoboqor` → page becomes `https://ko-fi.com/cryptoboqor`.
+2. Pick username `blackhorse` → page becomes `https://ko-fi.com/blackhorse`.
 3. Settings → connect **Stripe** and/or **PayPal** to receive.
 4. Test the tip button on your own page.
-5. Paste `https://ko-fi.com/cryptoboqor` into `links[1].url`.
+5. Paste `https://ko-fi.com/blackhorse` into `links[1].url`.
 
 ## 3. Buy Me a Coffee  → `links[2].url`
 
-1. `https://buymeacoffee.com` → **Sign up**, choose username `cryptoboqor`.
+1. `https://buymeacoffee.com` → **Sign up**, choose username `blackhorse`.
 2. Connect **Stripe** (payouts).
 3. Optional: set a default "coffee" price.
-4. Paste `https://buymeacoffee.com/cryptoboqor` into `links[2].url`.
+4. Paste `https://buymeacoffee.com/blackhorse` into `links[2].url`.
 
 ## 4. Patreon  → `links[3].url`
 
 1. `https://patreon.com` → **Create on Patreon**.
 2. Choose **Creator**, pick a category (Software/Tech).
-3. Username `cryptoboqor` → page `https://patreon.com/cryptoboqor`.
+3. Username `blackhorse` → page `https://patreon.com/blackhorse`.
 4. Create tiers (join for free / $5 / $20) and connect **Stripe** payout.
 5. Paste the page URL into `links[3].url`.
 
 ## 5. PayPal  → `links[4].url`
 
 1. Log in at `https://www.paypal.com`.
-2. Easiest: claim a **PayPal.Me** name → `https://paypal.me/cryptoboqor`.
+2. Easiest: claim a **PayPal.Me** name → `https://paypal.me/blackhorse`.
 3. Or (business account) **Pay & Get Paid → Donate buttons** → create, then copy
    the donate link. Prefer the donate button so the page shows a preset amount.
 4. Paste it into `links[4].url`.
@@ -62,21 +62,21 @@ card data ever touches this machine. That is why this is safe to ship.
 ## 6. Liberapay  → `links[5].url`
 
 1. `https://liberapay.com` → **Sign up** (recurring donations, non-profit-friendly).
-2. Create your profile/team, username `cryptoboqor`.
+2. Create your profile/team, username `blackhorse`.
 3. Connect a payout method (Stripe or PayPal) under **Settings → Payouts**.
-4. Paste `https://liberapay.com/cryptoboqor` into `links[5].url`.
+4. Paste `https://liberapay.com/blackhorse` into `links[5].url`.
 
 ## 7. Open Collective  → `links[6].url`
 
 1. `https://opencollective.com` → **Create a Collective**.
 2. Pick a **fiscal host** (they handle money + receipts; good for transparency).
-3. Slug `cryptoboqor` → page `https://opencollective.com/cryptoboqor`.
+3. Slug `blackhorse` → page `https://opencollective.com/blackhorse`.
 4. Paste the URL into `links[6].url`.
 
 ## 8. Website / own donate page  → `links[7].url`
 
 Your single "fund" landing page (Blender uses `fund.blender.org`).
-1. Stand up the page on the cryptoboqor.com site (CryptoBoqor brand).
+1. Stand up the page on the blackhorse.com site (BlackHorse brand).
 2. It should list all the links above in one place.
 3. Paste the page URL into `links[7].url` — and set `site` at the top of the file.
 

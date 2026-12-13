@@ -1,8 +1,8 @@
 {
   "title": "Support BlackHorse",
   "app": "BlackHorse",
-  "brand": "CryptoBoqor",
-  "site": "https://cryptoboqor.com",
+  "brand": "BlackHorse",
+  "site": "",
   "note": "BlackHorse is free and runs fully local. If it saves you time or money, supporting development keeps it alive.",
   "links": [
     {"label": "GitHub Sponsors", "url": ""},
